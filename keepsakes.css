@@ -1,0 +1,134 @@
+#album{width:auto;padding:0 17px;font-size:13px}
+#album svg{color:var(--ink)}
+#baubles{position:absolute;inset:0;pointer-events:none}
+.opening #baubles,.browsing #greeting{display:none}
+.bauble{position:absolute;top:0;left:0;border-radius:0;transition:filter .23s,scale .23s;will-change:transform;transform-origin:0 0;touch-action:manipulation}
+.bauble img{width:100%;height:auto;display:block;pointer-events:none}
+.bauble::before{content:"";width:1px;position:absolute;height:38%;background:linear-gradient(#fff,#ffce7d);bottom:100%;left:50%;box-shadow:0 0 7px #ffcf80}
+.bauble::after{content:"";width:4px;height:4px;background:#fff;border-radius:50%;position:absolute;bottom:136%;left:calc(50% - 2px);box-shadow:0 0 5px 2px #ffca68}
+.present{filter:drop-shadow(0 3px 3px #250319b5) drop-shadow(0 0 6px #ffd480b0);z-index:1}
+.present:before{bottom:92%}.present:after{bottom:128%}
+.present:hover{filter:drop-shadow(0 0 7px #ffe695) brightness(1.25)}
+.bauble:hover,.bauble.aim{z-index:2;scale:1.13}
+.print{background:#fff9e9;padding:0;gap:0;display:block;aspect-ratio:1;box-shadow:0 2px 7px #04081999,0 0 12px #ffe8b383;border-radius:2px}
+.print img{width:91%;height:81%;object-fit:cover;margin:4.5% auto 0}
+.print span{display:block;font:italic clamp(9px,1.58vh,16px) Georgia,serif;overflow:hidden;height:14.5%;color:#6c5442;letter-spacing:1px;opacity:0}
+.browsing .print span{opacity:1;transition:opacity .5s .38s;display:grid;place-items:center}
+.browsing .print:before,.browsing .print:after{opacity:0}
+.browsing .print{box-shadow:0 8px 34px #020918aa,0 0 14px #ffe9c355}
+.print.aim,.print:hover{box-shadow:0 0 0 2px #ffda84,0 0 23px 5px #ffc259ad,0 8px 34px #020918aa}
+#albumNav{display:flex;align-items:center;text-align:center;justify-content:center;gap:24px;position:absolute;top:11.6%;left:50%;transform:translateX(-50%);text-shadow:0 2px 8px #001022;width:100%;pointer-events:none}
+#albumNav strong{font:500 clamp(20px,3vh,32px) "Songti SC",serif;color:var(--ink);letter-spacing:3px}
+#pickHelp{display:block;font-size:12px;color:#eef5ff;margin-top:5px}
+#pointerStar{position:absolute;width:30px;height:30px;pointer-events:none;z-index:5;transform:translate(-50%,-50%);box-shadow:0 0 10px #ffb948,inset 0 0 12px #ffcb61a1;border:2px solid #ffda80;background:#7d530e3d;border-radius:50%;display:grid;place-items:center}
+#pointerStar:after{content:'✦';font:23px Georgia;color:#fff8c8;text-shadow:0 0 4px #bd6f0d}
+#dedication{max-height:5.2em;overflow:auto}
+#library{width:min(440px,92vw)}
+#library small{display:block;margin-top:14px;line-height:1.65}
+#library #result{color:#ffe1a6}
+#library #result:empty{display:none}
+#sources{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#sources button{flex:1;min-width:0;height:43px;padding:0 8px;border:var(--line);font-size:13px;letter-spacing:0}
+#sources #folder:hover,#sources #upload:not(.primary):hover{background:#ffffff0e}
+#browse{width:100%;margin-top:14px}
+#category{background:#071831;color:white;border:var(--line);padding:10px;font:inherit;border-radius:10px;width:100%}
+.selectRow{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#ccd8ec;margin-top:14px}
+.selectRow button:not(.primary){color:var(--ink);padding:5px 0}
+#candidates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px;max-height:34vh;overflow:auto}
+#candidates button{position:relative;border-radius:7px;aspect-ratio:1;width:100%;overflow:hidden;background:#183458}
+#candidates img{width:100%;height:100%;object-fit:cover;font-size:10px;white-space:normal}
+#candidates button:after{content:"";position:absolute;right:4px;top:4px;width:17px;height:17px;border-radius:50%;border:1px solid #fffe;background:#09162b77}
+#candidates button[aria-pressed=true]:after{content:"✓";background:var(--ink);color:#281605;font-weight:bold}
+#candidates button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
+#folderReview button:disabled{cursor:default}
+@media(max-width:385px){#library{padding:23px 18px}#sources button{gap:5px}#sources svg{width:16px}}
+#browse{padding:10px;border:var(--line)}
+#thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:36vh;overflow:auto}
+.thumbnail{overflow:hidden;border-radius:6px;aspect-ratio:1}
+.thumbnail img{height:100%;width:100%;object-fit:cover}
+#reader{width:max-content;max-width:96vw;max-height:97dvh;background:transparent;border:none;box-shadow:none;backdrop-filter:none;padding:32px 35px 12px;overflow:auto;text-align:center}
+#reader::backdrop{background:#020719aa;backdrop-filter:blur(9px)}
+#reader .close{top:0;right:0;background:#0e203ad9;border:var(--line);z-index:1}
+#paper{position:relative;padding:12px 12px 18px;border-radius:4px;background:#fffaf0;color:#4b3327;box-shadow:0 9px 25px #060b22a0;max-width:min(75vw,900px);margin:auto}
+#large{display:block;max-height:55dvh;max-width:min(70vw,850px);object-fit:contain;margin:auto}
+#story,#recipient,#moment{overflow-wrap:anywhere;white-space:pre-wrap;user-select:text}
+#story{font:500 clamp(16px,2.2vh,21px)/1.7 "Songti SC","STSong",serif;max-height:15dvh;overflow:auto;max-width:46ch;margin:5px auto 0}
+#story:empty,#moment:empty,#recipient:empty{display:none}
+#moment{margin:13px auto 4px;font:italic 15px Georgia,serif;color:#906039;letter-spacing:1px}
+#reader.isGift #paper{width:min(72vw,405px);padding:34px 30px 42px;background:radial-gradient(ellipse at 50% 10%,#fffef6,#fff4dc);outline:1px solid #ddbf89;outline-offset:-9px}
+#reader.isGift #story{max-height:34dvh}
+.isGift #letterSeal{width:68px;height:68px;margin:auto;background:url(gift.svg) no-repeat center/contain}
+#recipient{font:italic 26px Georgia,"Songti SC",serif;margin:24px auto 10px;color:#922c47}
+.readerNav,#actions,#choices{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:18px}
+.readerNav .circle{width:36px;height:36px}
+#number{font:15px Georgia;letter-spacing:2px;color:var(--ink)}
+#actions{margin:12px auto;font-size:13px}
+#actions svg{height:16px;width:16px}
+#choices{justify-content:flex-end}
+textarea{font:inherit;resize:vertical;display:block;width:100%;margin-top:6px;padding:12px;border:var(--line);border-radius:10px;background:#02132a99}
+.tick{display:flex;align-items:center;gap:9px;font-size:13px}
+.tick input{accent-color:#ffe2af;margin:0;width:16px;height:16px}
+button:disabled{opacity:.5;cursor:wait}
+.clean #albumNav{display:none}
+@media(max-width:920px),(max-height:560px){
+#album span{display:none}
+#album{width:36px;padding:0}
+#reader{padding:34px 16px 14px}
+#paper{max-width:85vw;padding:9px 9px 13px}
+#large{max-width:78vw;max-height:51dvh}
+#reader.isGift #paper{width:81vw;max-width:414px;padding:26px}
+#albumNav{gap:10px;top:11%}
+#albumNav button{width:32px;height:32px}
+}
+@media(max-aspect-ratio:1/1){
+#albumNav{top:14%}
+#albumNav strong{font-size:19px}
+#pickHelp{max-width:65vw;text-wrap:balance}
+#dedication{max-height:2.65em}
+.browsing #monitor{bottom:76px;width:90px;right:10px}
+}
+@media(max-width:365px){#album{width:31px;height:31px}.brand{font-size:13px}.brand svg{width:21px;height:21px}nav{gap:5px}}
+@media(max-height:540px) and (orientation:landscape){
+#albumNav{top:15%;gap:8px}#albumNav strong{font-size:15px}#pickHelp{display:none}
+}
+#library.drag{outline:2px dashed #ffdd95;outline-offset:-10px}
+#baubles .bauble{transform-origin:0 0}
+#baubles .print span{font-size:clamp(9px,min(2.6vw,1.6vh),14px)}
+@media(max-width:360px){.brand{letter-spacing:0}#hand{font-size:11px;padding:0 6px}nav{gap:4px}}
+
+/* Depth-sorted miniatures live in a stacking context beneath the controls. */
+#baubles{isolation:isolate}
+.browsing .bauble:before,.browsing .bauble:after{display:none}
+.browsing .print{box-shadow:0 1px 8px #011327c9,0 0 13px #cee8ff9e}
+.browsing .print img{width:92%;height:84%;margin:4% auto 0}
+.mail{filter:drop-shadow(0 1px 2px #09152c) drop-shadow(0 0 6px #ffb378c2)}
+.midnight img,.newYear #letterSeal{filter:hue-rotate(221deg)}
+.browsing .bauble.aim,.browsing .bauble:hover,.browsing .bauble:focus-visible{
+  z-index:300!important;opacity:1!important;scale:1.22;
+  filter:drop-shadow(0 0 6px #ffe3a5) drop-shadow(0 0 14px #ffb33ec9);
+}
+.browsing .bauble.aim:after,.browsing .bauble:hover:after{
+  display:block;position:absolute;width:135%;height:auto;aspect-ratio:1;
+  top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;
+  background:none;box-shadow:0 0 7px #ffc37a8c;border:1px solid #ffeab6;pointer-events:none;
+}
+#pointerStar:before{content:"";position:absolute;top:50%;left:50%;width:var(--len,0px);height:1px;transform-origin:left center;transform:rotate(var(--dir,0rad));background:linear-gradient(90deg,#fff7ccad,#ffe19d47)}
+#reader.isMail #letterSeal{width:63px;height:53px;background-image:url(post.svg)}
+.isMail #moment{font:normal 39px/1.25 Vibes,"Snell Roundhand",cursive;color:#a23341;margin-top:17px}
+.isMail #recipient{font:600 21px "Songti SC",serif;letter-spacing:3px;margin:12px auto}
+#reader.isMail #story{font-size:17px;line-height:2;text-wrap:balance}
+#reader.isMail #paper{width:min(430px,82vw);background:radial-gradient(ellipse at 50% 5%,#fffdf6,#ffeed6)}
+#reader.isMail.newYear #paper{background:radial-gradient(ellipse at 50% 5%,#fcffff,#d7ebff);outline-color:#789ab5}
+.newYear #moment,.newYear #recipient,.newYear #story{color:#23446a}
+#reader.isMail .readerNav{margin-bottom:14px}
+@media(max-width:480px){
+ .isMail #moment{font-size:31px}#reader.isMail #story{font-size:16px}
+ #albumNav{top:13%}
+}
+
+#shareTree{width:100%;height:42px;font-size:15px}
+#shareNote{display:block;margin:8px 0 18px;font-size:13px}
+#shareUrl{margin-bottom:16px;user-select:text}
+#guide p,#guide li{font-size:14px}
+@media(pointer:coarse){input,textarea,select{font-size:16px}}
+@media(max-width:350px){.brand{font-size:0;gap:0}.brand svg{width:26px}}

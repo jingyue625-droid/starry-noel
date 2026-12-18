@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08132a">
+<title>星雪圣诞 · 指尖星愿</title>
+<meta name="description" content="在雪地上画三圈，让星光汇成一棵圣诞树。轻轻向下划，送你一场礼物雨。">
+<meta property="og:title" content="送你一棵会下礼物雨的圣诞树">
+<meta property="og:description" content="在屏幕上画三圈，点亮属于你的圣诞夜。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/three.core.min.js">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='27' font-size='28'%3E❄%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="GreatVibes.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="noel.css">
+<link rel="stylesheet" href="keepsakes.css">
+</head>
+<body class="opening">
+<main id="sky">
+<canvas id="world" aria-label="可拖动旋转的粒子圣诞树，滚轮可缩放"></canvas>
+<canvas id="weather" aria-hidden="true"></canvas>
+<div id="baubles"></div>
+<div id="albumNav" hidden>
+<button id="backPage" class="circle" aria-label="上一页" data-icon="back"></button>
+<div><strong id="albumHeading"></strong><span id="pickHelp"></span></div>
+<button id="nextPage" class="circle" aria-label="下一页" data-icon="next"></button>
+</div>
+<div id="pointerStar" hidden></div>
+<section id="invitation">
+<div class="ornament">✦</div>
+<h2>指尖星愿</h2>
+<div id="cue">画三圈，让圣诞树从雪中升起</div>
+<div id="method">开启手势，或按住鼠标画圈</div>
+<div id="meter" role="progressbar" aria-label="圣诞树生长进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<i></i><i></i><i></i></div>
+</section>
+<section id="greeting" aria-label="圣诞祝福">
+<h1><span>Merry</span> <span>Christmas</span></h1>
+<div id="dedication" hidden></div>
+<div id="treeTools">
+<button id="ribbon" data-icon="sash" title="食指向上划，缎带绕树">绕彩带</button>
+<button id="write" data-icon="pen">许个愿</button>
+<button id="rain" data-icon="gift" title="单手平放向下压，或食指下划">礼物雨</button>
+</div>
+</section>
+</main>
+<header>
+<div class="brand"><span data-icon="snow"></span>星雪圣诞</div>
+<nav>
+<button id="album" class="circle" aria-label="年度相册" title="年度相册" data-icon="photo"><span>年度相册</span></button>
+<button class="circle" id="again" aria-label="重新画圈" title="重新画圈" data-icon="again"></button>
+<button class="circle" id="music" title="开启音乐" aria-label="开启音乐" aria-pressed="false" data-icon="music"></button>
+<button class="circle" id="full" title="沉浸全屏" aria-label="沉浸全屏" data-icon="full"></button>
+<button id="hand" data-icon="hand" aria-pressed="false"><span>开启手势</span></button>
+</nav>
+</header>
+<aside id="monitor" hidden><div id="camera"><canvas width="320" height="240"></canvas></div><output id="pose">请把手放入画面</output></aside>
+<footer>
+<button id="help" data-icon="help">玩法指南</button>
+<div id="before">
+<button id="letter" data-icon="gift">许个愿</button>
+<button id="demo" data-icon="play"><span>自动演示</span></button>
+</div>
+<div id="modes" role="group" aria-label="粒子形态">
+<button data-icon="tree" data-mode="0" aria-pressed="true">圣诞树</button>
+<button data-icon="stars" data-mode="1" aria-pressed="false">星云</button>
+<button data-icon="heart" data-mode="2" aria-pressed="false">爱心</button>
+</div>
+<div id="colors" role="group" aria-label="灯光配色">
+<button aria-pressed="true" title="冰晶银蓝" aria-label="冰晶银蓝"></button>
+<button aria-pressed="false" title="玫瑰粉雪" aria-label="玫瑰粉雪"></button>
+<button aria-pressed="false" title="香槟暖金" aria-label="香槟暖金"></button>
+</div>
+</footer>
+<button id="exit" class="circle" aria-label="退出沉浸" data-icon="exit" hidden></button>
+<div id="toast" role="status" hidden></div>
+<dialog id="guide">
+<button class="close" data-icon="close" aria-label="关闭"></button>
+<h2>掌心里的圣诞树</h2>
+<p>在屏幕上用手指或鼠标画三圈，或点「自动演示」。想隔空画圈，点「开启手势」并允许相机，再伸出食指画圈。</p>
+<button id="shareTree" class="primary" data-icon="gift">复制圣诞树链接</button>
+<small id="shareNote" role="status">只分享圣诞树，照片和心愿留在各自的浏览器里。</small>
+<input id="shareUrl" aria-label="圣诞树链接" readonly hidden>
+<small>星星亮起、烟花绽放后，可以这样玩</small>
+<ul>
+<li data-icon="sash"><b>食指上划</b>红金缎带从树顶绕下，挂满彩球</li>
+<li data-icon="gift"><b>礼物雨</b>单手平放向下压。也可以双手一起压、交替压，或食指下划</li>
+<li data-icon="tree"><b>握拳</b>四指收拢，稍停一瞬回到树前</li>
+<li data-icon="hand"><b>竖起手掌</b>张掌散开，挥动星云，慢移选照片或信封</li>
+<li data-icon="heart"><b>双手比心</b>点亮爱心、祝福与烟花</li>
+<li data-icon="move"><b>捏住移动</b>捏合取出照片、礼盒或祝福</li>
+<li data-icon="full"><b>双掌张开</b>拉开或靠拢，调整大小</li>
+</ul>
+<p>点礼盒读心愿，点信封拆开圣诞或新年祝福。点「年度相册」添加照片。查看大图时张掌放回，握拳回到树前。在树前上下划也能绕彩带、下礼物雨。横拖旋转，滚轮或双指缩放，点夜空放烟花。按 H 隐藏界面，按 R 或点右上角回转箭头重新画圈。</p>
+<small>相机仅在本机处理，切换标签页自动关闭。</small>
+</dialog>
+<dialog id="editor">
+<button class="close" data-icon="close" aria-label="关闭"></button>
+<h2 id="wishTitle">许个愿</h2>
+<form id="wish">
+<label>送给<input id="name" maxlength="12" placeholder="名字（选填）" autocomplete="off"></label>
+<label>心愿或祝福<textarea id="words" rows="3" required maxlength="160" placeholder="愿每一场雪，都有你在身边"></textarea></label>
+<label class="tick"><input type="checkbox" id="public">也在烟花后展示这句话</label>
+<p>每个心愿都会变成一个礼盒，点开就能读。心愿保存在本机浏览器中。</p>
+<button class="primary" data-icon="gift">挂到树上</button>
+<button type="button" id="allWishes" hidden>查看已挂的心愿</button>
+</form>
+</dialog>
+<dialog id="library">
+<button class="close" data-icon="close" aria-label="关闭"></button>
+<h2>年度相册</h2>
+<div id="libraryHome">
+<p>把这一年的照片放进星云，捏合或点击就能重温。点下方的照片可以写下日期和故事。</p>
+<div id="thumbs"></div>
+<input hidden id="files" type="file" accept="image/*" multiple>
+<input hidden id="folderFiles" type="file" webkitdirectory multiple>
+<div id="sources">
+<button class="primary" id="upload" data-icon="photo">添加照片</button>
+<button id="folder" data-icon="folder" hidden>选择文件夹</button>
+</div>
+<button id="browse" hidden>进入星云</button>
+</div>
+<div id="folderReview" hidden>
+<select id="category" aria-label="选择照片分类"></select>
+<div class="selectRow"><span id="selection"></span><button id="selectGroup">全选此分类</button></div>
+<div id="candidates"></div>
+<div class="selectRow" id="folderPages">
+<button id="earlier">上一页</button><span id="sheet"></span><button id="later">下一页</button>
+</div>
+<div class="selectRow"><button id="leaveFolder">取消</button><button id="addChecked" class="primary">添加所选</button></div>
+</div>
+<small id="result" role="status"></small>
+<small>也可直接拖入照片。选中的照片只保存在本机当前浏览器。</small>
+</dialog>
+<dialog id="reader">
+<button class="close" data-icon="close" aria-label="关闭"></button>
+<div class="readerBody">
+<div id="paper">
+<img id="large" alt="年度回忆">
+<div id="letterSeal"></div>
+<div id="moment"></div>
+<h2 id="recipient"></h2>
+<div id="story"></div>
+</div>
+<div class="readerNav">
+<button id="prev" class="circle" data-icon="back" aria-label="上一个"></button>
+<span id="number"></span>
+<button id="next" class="circle" data-icon="next" aria-label="下一个"></button>
+</div>
+<div id="actions"><button id="edit" data-icon="pen">编辑</button><button id="remove" data-icon="bin">移除</button></div>
+<small id="releaseHint" hidden>张掌放回 · 握拳回到树前</small>
+</div>
+</dialog>
+<dialog id="caption">
+<button class="close" data-icon="close" aria-label="关闭"></button>
+<h2>写下这一刻</h2>
+<form id="record">
+<label>日期（选填）<input id="date" type="date"></label>
+<label>照片背后的故事<textarea id="note" rows="4" maxlength="180" placeholder="那天发生了什么？"></textarea></label>
+<button class="primary" data-icon="stars">保存回忆</button>
+</form>
+</dialog>
+<dialog id="confirm">
+<button class="close" data-icon="close" aria-label="关闭"></button>
+<h2 id="ask"></h2>
+<p>仅移除浏览器中的这份记录，无法撤销。原始照片不受影响。</p>
+<div id="choices"><button id="cancel">取消</button><button class="primary" id="yes">确认移除</button></div>
+</dialog>
+<script type="module" src="src/main.js"></script>
+</body></html>
