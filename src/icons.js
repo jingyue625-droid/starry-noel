@@ -1,0 +1,25 @@
+const icons={
+ sash:'<path d="M12 9C3-2 1 5 3 9q1.5 3 9 1c10 3 12-5 8-6-2-1-5 2-8 5zm-1 2L4 20l4-1 2 2 2-9 3 9 2-3 4 1-8-8"/><circle cx="12" cy="10" r="2"/>',
+ folder:'<path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7ZM2 10h20"/>',
+ albums:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M5 5h14M8 2h8M4 18l5-5 4 4 3-3 5 5"/><circle cx="15" cy="11.5" r="1"/>',
+ photo:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 17 5-5 4 4 3-3 5 5"/><circle cx="16" cy="9" r="1.6"/>',
+ gift:'<path d="M4 12v9h16v-9M2.5 8.5h19V13h-19zM12 8v13m0-13C-4 9 9-6 12 8c16 1 3-14 0 0z"/>',
+ next:'<path d="m9 5 7 7-7 7"/>',
+ back:'<path d="m15 5-7 7 7 7"/>',
+ bin:'<path d="M3.5 6h17M9 3h6M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',
+ again:'<path d="M3.8 10A8.5 8.5 0 1 1 5 17M3.5 4v6h6"/>',
+ play:'<path d="M7 4.8c0-.8.7-1 1.3-.6l11.3 7.2q.9.6 0 1.2L8.3 19.8c-.6.4-1.3.2-1.3-.6z"/>',
+ snow:'<g id="ray"><path d="M12 12V1m-2.6 2.8L12 6.4l2.6-2.6M8 5.1l.6 4.8 3.4-2"/></g>'+[60,120,180,240,300].map(a=>'<use href="#ray" transform="rotate('+a+' 12 12)"/>').join(''),
+ music:'<path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17.8" rx="3" ry="2.5"/><ellipse cx="17" cy="15.8" rx="3" ry="2.5"/>',
+ full:'<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>',
+ exit:'<path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/>',
+ hand:'<path d="M8 12V4a1.5 1.5 0 013 0v6-7.5a1.5 1.5 0 013 0V10 4a1.5 1.5 0 013 0v7-4a1.5 1.5 0 013 0v8a7 7 0 01-7 7c-3 0-4.5-1-6-3L2.5 12.5C1 10 3.5 9 5 10.5L8 14z"/>',
+ help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9a2.7 2.7 0 115.1 1.3C14 11.6 12 12 12 14m0 3h.01" />',
+ pen:'<path d="M14 5l5 5M4 15L16 3c2-2 7 3 5 5L9 20l-6 1zM14 21h7"/>',
+ close:'<path d="M5 5l14 14M19 5L5 19"/>',
+ tree:'<path d="M12 2L6.4 9h2.4L4.9 14H8l-4.5 5h17L16 14h3l-4-5h2.5zM12 19v3"/>',
+ stars:'<path d="M10 4c1 6.4 2.3 7.5 8 8.5-5.7 1.1-7 2.1-8 8.5-1-6.4-2.3-7.4-8-8.5C7.7 11.5 9 10.4 10 4Zm8-2v6m-3-3h6m-2 11v5m-2.5-2.5h5"/>',
+ heart:'<path d="M12 20.5C9 18 2 13.4 2 8.5A5.5 5.5 0 0112 5.4a5.5 5.5 0 0110 3.1c0 4.9-7 9.5-10 12.0z"/>',
+ move:'<path d="M2 12h20m-5-5 5 5-5 5M7 7l-5 5 5 5"/>'
+}
+for(const el of document.querySelectorAll('[data-icon]')) el.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[el.dataset.icon]+'</svg>')
